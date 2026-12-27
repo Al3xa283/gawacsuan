@@ -28,11 +28,10 @@ export default function App() {
     };
   }, []);
 
-  async function handleLogout() {
-    await signOutStudent();
-    setIsAuthenticated(false);
-    setAuthView('login');
-  }
+  const handleLogout = async () => {
+  await signOutStudent();
+  setUser(null); // replace with your actual state setter if different
+};
 
   if (checkingSession) {
     return (
@@ -59,6 +58,14 @@ export default function App() {
   return <DashboardShell onLogout={handleLogout} />;
 }
 
-function signOutStudent() {
+async function signOutStudent() {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    console.error("Sign out error:", error.message);
+    throw error;
+  }
+}
+
+function setUser(_arg0: null) {
   throw new Error('Function not implemented.');
 }
