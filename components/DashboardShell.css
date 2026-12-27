@@ -1,0 +1,171 @@
+/* Base (Mobile-first) */
+.gc-shell {
+  min-height: 100vh;
+  background: #f7f7f8;
+  color: #111;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.gc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.gc-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 16px 96px;
+  box-sizing: border-box;
+}
+
+.gc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.gc-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.gc-fab {
+  position: fixed;
+  bottom: 74px;
+  right: 16px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 30;
+}
+
+/* Mobile Bottom Navigation */
+.gc-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  padding: 8px 0;
+  z-index: 30;
+}
+
+.gc-nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px;
+  color: #777;
+}
+
+.gc-nav-btn.active {
+  color: #111;
+  font-weight: 700;
+}
+
+/* Desktop / Laptop Layout (768px and wider) */
+@media (min-width: 768px) {
+  .gc-shell {
+    flex-direction: row;
+  }
+
+  .gc-nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    height: 100vh;
+    width: 230px;
+    flex-direction: column;
+    border-top: none;
+    border-right: 1px solid #e5e5e5;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .gc-nav-btn {
+    flex: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+  }
+
+  .gc-nav-btn:hover {
+    background: #f3f4f6;
+  }
+
+  .gc-nav-btn.active {
+    background: #111;
+    color: #fff;
+  }
+
+  .gc-content-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .gc-header {
+    padding: 16px 32px;
+  }
+
+  .gc-main {
+    padding: 24px 32px 48px;
+  }
+
+  .gc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .gc-card {
+    margin-bottom: 0;
+  }
+
+  .gc-fab {
+    bottom: 28px;
+    right: 32px;
+  }
+}
+
+/* Large Laptop / Monitor (1100px and wider) */
+@media (min-width: 1100px) {
+  .gc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
